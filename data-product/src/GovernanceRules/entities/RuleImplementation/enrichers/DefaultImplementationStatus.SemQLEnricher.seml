@@ -1,0 +1,11 @@
+# DefaultImplementationStatus: enricher of the GovernanceRules data product. An implementation is ACTIVE unless the build report says REMOVED.
+_package: GovernanceRules.entities.RuleImplementation.enrichers
+_type: SemQLEnricher
+_name: DefaultImplementationStatus
+entity: GovernanceRules.entities.RuleImplementation.RuleImplementation
+label: Default implementation status
+description: "Sets the status to ACTIVE when the build report leaves it empty; a later report sets REMOVED when the object no longer cites the rule."
+enricherExecutionScope: PRE_CONSO
+semQlEnricherExpressions:
+- attributeName: Status
+  expression: "COALESCE(Status, 'ACTIVE')"

@@ -1,0 +1,36 @@
+# RuleImplementationHasRule: reference of the GovernanceRules accelerator. The rule implemented by the model object.
+_package: GovernanceRules.references
+_type: Reference
+_name: RuleImplementationHasRule
+label: Rule of the implementation
+physicalName: FK_RI_RULE
+deletePropagation: CASCADE
+validationScope: PRE_CONSO
+oneToMany: true
+fromEntity: GovernanceRules.entities.RuleImplementation.RuleImplementation
+fromRoleName: Implementations
+fromRoleLabel: Implementation
+fromRolePluralLabel: Implementations
+toEntity: GovernanceRules.entities.GovernanceRule.GovernanceRule
+toRoleName: Rule
+toRoleLabel: Rule
+toRolePhysicalName: RI_RULE
+foreignAttribute:
+  _type: ForeignAttribute
+  _name: Rule
+  label: Rule
+  entity: GovernanceRules.entities.RuleImplementation.RuleImplementation
+  physicalName: RI_RULE
+  description: The governance rule implemented by the model object. Implementations belong to their rule and are deleted with it.
+  documentation: |
+    **Definition.** The governance rule implemented by the model object. Implementations belong to their rule and are deleted with it.
+
+    **Format / type.** Reference to one [Governance rule](doc://Entity:GovernanceRule), through the relationship [Rule of the implementation](doc://Reference:RuleImplementationHasRule); mandatory.
+description: The governance rule implemented by the model object. Implementations belong to their rule and are deleted with it.
+documentation: |
+  **Definition.** The governance rule implemented by the model object. Implementations belong to their rule and are deleted with it.
+
+  **Cardinality.** Each [Implementation](doc://Entity:RuleImplementation) points to at most one [Governance rule](doc://Entity:GovernanceRule) (role *Rule*); a governance rule has any number of implementations.
+
+  **Integrity.** The reference is mandatory and checked before consolidation; deletion CASCADE: deleting a governance rule deletes the implementations that point to it.
+mandatoryValidationLabel: A RuleImplementation needs a rule.

@@ -1,0 +1,35 @@
+# RuleScopeHasDataDomain: reference of the GovernanceRules accelerator.
+_package: GovernanceRules.references
+_type: Reference
+_name: RuleScopeHasDataDomain
+label: Domain of the scope
+physicalName: FK_RS_DOMAIN
+deletePropagation: RESTRICT
+validationScope: PRE_CONSO
+oneToMany: false
+fromEntity: GovernanceRules.entities.RuleScope.RuleScope
+fromRoleName: RuleScopes
+fromRoleLabel: Rule scope
+fromRolePluralLabel: Rule scopes
+toEntity: GovernanceRules.entities.DataDomain.DataDomain
+toRoleName: DataDomain
+toRoleLabel: Domain
+toRolePhysicalName: RS_DOMAIN
+foreignAttribute:
+  _type: ForeignAttribute
+  _name: DataDomain
+  label: Domain
+  entity: GovernanceRules.entities.RuleScope.RuleScope
+  physicalName: RS_DOMAIN
+  description: Data domain of the scope row; empty means any domain.
+  documentation: |
+    **Definition.** Data domain of the scope row; empty means any domain.
+
+    **Format / type.** Reference to one [Data domain](doc://Entity:DataDomain), through the relationship [Domain of the scope](doc://Reference:RuleScopeHasDataDomain); optional.
+description: Data domain of the scope row; empty means any domain.
+documentation: |
+  **Definition.** Data domain of the scope row; empty means any domain.
+
+  **Cardinality.** Each [Rule scope](doc://Entity:RuleScope) points to at most one [Data domain](doc://Entity:DataDomain) (role *Domain*); a data domain has any number of rule scopes.
+
+  **Integrity.** The reference is optional and checked before consolidation; deletion RESTRICT: a data domain cannot be deleted while records point to it.

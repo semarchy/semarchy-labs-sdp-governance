@@ -1,0 +1,54 @@
+# GovernanceRetention: retention policy of the GovernanceRules accelerator.
+_package: GovernanceRules.retention_policies
+_type: DataRetentionPolicy
+_name: GovernanceRetention
+description: >
+  Retention of the GovernanceRules data product: golden history 10 years, deleted records 2 years,
+  source data 1 year.
+
+  ---
+
+  {
+  "enabled": true,
+  "instructions": "You assist the agents that design or review data products against the company's governance
+  rules.
+  \n
+  \nGeneral rules
+  \n- Only rules in force apply: GovernanceRule with LifecycleStatus = 'APPROVED'. Cite every rule
+  by its Code (for example PRIV-002).
+  \n- When no rule covers a case, say so: it is a governance gap, not a permission.
+  \n
+  \nChecking a design
+  \n- Classify each attribute you add or change with AttributeTypeCatalog, then call RuleChecklist
+  once for the whole change, and read only the rules it returns.
+  \n- To read rules, use getGDEntityList on GovernanceRule selecting Code, Title and Statement.
+  Never call getDataProductModel on this data product: it is about 770 KB.",
+  "tools": [
+    {"operation": "getGDEntityCount"},
+    {"operation": "getGDEntityList"},
+    {"operation": "getGDEntity"},
+    {"operation": "getMDEntityCount"},
+    {"operation": "getMDEntityList"},
+    {"operation": "getMDEntity"},
+    {"operation": "getGDNamedQueryCount"},
+    {"operation": "getMDNamedQueryCount"},
+    {"operation": "getLoadCount"},
+    {"operation": "getLoadList"},
+    {"operation": "getLoad"},
+    {"operation": "executeGDNamedQuery"},
+    {"operation": "executeMDNamedQuery"},
+    {"operation": "getDataProductModel"}
+  ]
+  }
+historyType: PERIOD
+historyDuration: 10
+historyUnit: YEAR
+deletionsType: PERIOD
+deletionsDuration: 2
+deletionsUnit: YEAR
+sourceDataType: PERIOD
+sourceDataDuration: 1
+sourceDataUnit: YEAR
+sourceErrorsType: PERIOD
+sourceErrorsDuration: 6
+sourceErrorsUnit: MONTH

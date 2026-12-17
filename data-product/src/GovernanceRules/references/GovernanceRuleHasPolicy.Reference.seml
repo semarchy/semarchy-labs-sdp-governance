@@ -1,0 +1,35 @@
+# GovernanceRuleHasPolicy: reference of the GovernanceRules accelerator.
+_package: GovernanceRules.references
+_type: Reference
+_name: GovernanceRuleHasPolicy
+label: Policy of the rule
+physicalName: FK_GR_POLICY
+deletePropagation: RESTRICT
+validationScope: PRE_CONSO
+oneToMany: false
+fromEntity: GovernanceRules.entities.GovernanceRule.GovernanceRule
+fromRoleName: Rules
+fromRoleLabel: Rule
+fromRolePluralLabel: Rules
+toEntity: GovernanceRules.entities.GovernancePolicy.GovernancePolicy
+toRoleName: Policy
+toRoleLabel: Policy
+toRolePhysicalName: GR_POLICY
+foreignAttribute:
+  _type: ForeignAttribute
+  _name: Policy
+  label: Policy
+  entity: GovernanceRules.entities.GovernanceRule.GovernanceRule
+  physicalName: GR_POLICY
+  description: The policy a rule belongs to.
+  documentation: |
+    **Definition.** The policy a rule belongs to.
+
+    **Format / type.** Reference to one [Policy](doc://Entity:GovernancePolicy), through the relationship [Policy of the rule](doc://Reference:GovernanceRuleHasPolicy); optional.
+description: The policy a rule belongs to.
+documentation: |
+  **Definition.** The policy a rule belongs to.
+
+  **Cardinality.** Each [Governance rule](doc://Entity:GovernanceRule) points to at most one [Policy](doc://Entity:GovernancePolicy) (role *Policy*); a policy has any number of rules.
+
+  **Integrity.** The reference is optional and checked before consolidation; deletion RESTRICT: a policy cannot be deleted while records point to it.

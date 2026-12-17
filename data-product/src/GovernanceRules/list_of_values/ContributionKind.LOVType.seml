@@ -1,0 +1,20 @@
+# ContributionKind: list of values of the GovernanceRules data product. What a contribution request asks for.
+_package: GovernanceRules.list_of_values
+_type: LOVType
+_name: ContributionKind
+label: Contribution kind
+description: What a contribution request asks for.
+length: 30
+lovValues:
+- code: MISSING_RULE
+  label: Missing rule
+  description: "A data quality finding that no rule in force covers."
+- code: RULE_UNCLEAR
+  label: Rule unclear
+  description: "A rule in force that does not say how to handle the case found."
+- code: MISSING_ATTRIBUTE_TYPE
+  label: Missing attribute type
+  description: "An attribute that no business attribute type of the catalog classifies."
+- code: OTHER
+  label: Other
+  description: "Any other governance gap."

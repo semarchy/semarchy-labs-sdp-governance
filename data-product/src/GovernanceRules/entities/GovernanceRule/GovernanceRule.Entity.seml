@@ -1,0 +1,315 @@
+# GovernanceRule: entity of the GovernanceRules accelerator. A standard data governance rule that every MDM project of the company must apply, written as an imperative RFC 2119 statement (MUST, SHOULD, MAY), with its...
+_package: GovernanceRules.entities.GovernanceRule
+_type: Entity
+_name: GovernanceRule
+label: Governance rule
+pluralLabel: Governance rules
+physicalTableName: GOV_RULE
+entityType: BASIC
+description: 'A standard data governance rule that every MDM project of the company must apply, written as an imperative RFC
+  2119 statement (MUST, SHOULD, MAY), with its category, the implementation pattern a designer uses to apply it, its scopes
+  (data domain, data classification, attribute type) and the regulations or standards it cites. Authored by the governance
+  stewards and approved by the governance owner through the Rule review workflow; each approved version is kept in the history.
+
+
+  AI agent instructions: Only rules with InForce = true apply to a design. Cite the rule Code (for example PRIV-003) in the
+  description of every object that implements the rule. RequirementLevel MUST is mandatory, SHOULD is expected unless justified,
+  MAY is optional. Never apply or cite a rule that is not in force. When you design or change a data product, first call the
+  AttributeTypeCatalog named query to classify each attribute you touch (attribute type code, default classification), then call
+  RuleChecklist once for the whole change with the data domain, the classifications and the attribute type codes as comma-separated
+  lists (ApplicableRules returns the same rules for one attribute type with their statements and citations); use RuleDetail for one
+  rule and RulesByCategory to browse a category. Lists of values store codes (MUST, SHOULD, MAY; PRIVACY, DATA_QUALITY...): filter
+  on the code. Always pass the data domain: an omitted parameter only matches rules that are not restricted on that dimension, so
+  industry-specific rules (for example pharma rules scoped to MEDICINAL_PRODUCT, HCP, CLINICAL_SITE or to pharma attribute types
+  such as NDC or NPI) only come back when your design names those domains or attribute types.'
+documentation: |
+  **Definition.** A standard data governance rule that every MDM project of the company must apply, written as an imperative RFC 2119 statement (MUST, SHOULD, MAY), with its category, the implementation pattern a designer uses to apply it, its scopes (data domain, data classification, attribute type) and the regulations or standards it cites. Authored by the governance stewards and approved by the governance owner through the Rule review workflow; each approved version is kept in the history.
+
+  **Sources and certification.** Basic entity (no match and merge): each record is its own golden record. Key: [Code](doc://Entity:GovernanceRule/Attribute:Code), entered by the source or the steward, never changed. Publishers: Governance app (authoring) (`GOV`), Data product repository (design scan) (`REPO`), Initial corpus load (`SEED`). Records are not deleted (retired instead). Changes go through the *Rule review* workflow.
+
+  - Enricher [Approve rule](doc://Entity:GovernanceRule/Enricher:ApproveRule): Stepper only (Rule review workflow, approval task of the governance owner): prepares the approval when the form opens. Sets [ApprovedBy](doc://Entity:GovernanceRule/Attribute:ApprovedBy), [ApprovedOn](doc://Entity:GovernanceRule/Attribute:ApprovedOn), [EffectiveDate](doc://Entity:GovernanceRule/Attribute:EffectiveDate), [LifecycleStatus](doc://Entity:GovernanceRule/Attribute:LifecycleStatus).
+  - Enricher [Compute In force](doc://Entity:GovernanceRule/Enricher:ComputeInForce): Sets InForce to true when the rule is APPROVED, its effective date is reached and its retirement date, if any, is not reached; false otherwise. Sets [InForce](doc://Entity:GovernanceRule/Attribute:InForce).
+  - Enricher [Request review](doc://Entity:GovernanceRule/Enricher:RequestReview): Stepper only (Rule review workflow, steward task): sets the requested outcome. Sets [LifecycleStatus](doc://Entity:GovernanceRule/Attribute:LifecycleStatus).
+  - Enricher [Set draft status](doc://Entity:GovernanceRule/Enricher:SetDraftStatus): Stepper only: a new rule starts as DRAFT. Sets [LifecycleStatus](doc://Entity:GovernanceRule/Attribute:LifecycleStatus).
+  - Validation [Approved rule has a scope](doc://Entity:GovernanceRule/Validation:SemQL.ApprovedRuleHasScope): An approved rule has at least one scope row.
+  - Validation [Retirement date after effective date](doc://Entity:GovernanceRule/Validation:SemQL.RetirementAfterEffective): The retirement date of a rule, when set, is after its effective date.
+
+  **Owner / steward.** Governance owner, Chief Data Officer office (`GovernanceOwner`) / governance steward, rule author (`GovernanceSteward`).
+
+  **Access.** Read and write: `GovernanceOwner`, `GovernanceSteward`, `semarchyAdmin`; read only: `GovernanceAgent`, `GovernanceReader`, `demo`, `demosemarchy`. Row filter (only part of the records visible) for `GovernanceAgent`, `GovernanceReader`.
+
+  **Classification and retention.** Every change of a golden record is historized. Retention policy GovernanceRetention: golden history 10 years, deleted records 2 years, source records 1 year, errors 6 months.
+
+  **Related entities.**
+
+  - [Owner](doc://Reference:GovernanceRuleHasOwnerBody): one [Governance body](doc://Entity:GovernanceBody).
+  - [Policy](doc://Reference:GovernanceRuleHasPolicy): one [Policy](doc://Entity:GovernancePolicy).
+  - [Citations](doc://Reference:RuleCitationHasRule): the [Citations](doc://Entity:RuleCitation) that point to it.
+  - [Implementations](doc://Reference:RuleImplementationHasRule): the [Implementations](doc://Entity:RuleImplementation) that point to it.
+  - [Scopes](doc://Reference:RuleScopeHasRule): the [Rule scopes](doc://Entity:RuleScope) that point to it.
+
+  **AI agent instructions.** Only rules with InForce = true apply to a design. Cite the rule Code (for example PRIV-003) in the description of every object that implements the rule. RequirementLevel MUST is mandatory, SHOULD is expected unless justified, MAY is optional. Never apply or cite a rule that is not in force. When you design or change a data product, first call the AttributeTypeCatalog named query to classify each attribute you touch (attribute type code, default classification), then call RuleChecklist once for the whole change with the data domain, the classifications and the attribute type codes as comma-separated lists (ApplicableRules returns the same rules for one attribute type with their statements and citations); use RuleDetail for one rule and RulesByCategory to browse a category. Lists of values store codes (MUST, SHOULD, MAY; PRIVACY, DATA_QUALITY...): filter on the code. Always pass the data domain: an omitted parameter only matches rules that are not restricted on that dimension, so industry-specific rules (for example pharma rules scoped to MEDICINAL_PRODUCT, HCP, CLINICAL_SITE or to pharma attribute types such as NDC or NPI) only come back when your design names those domains or attribute types.
+historizeGolden: true
+historizeMaster: false
+enableDelete: false
+primaryKey: GovernanceRules.entities.GovernanceRule.GovernanceRule.Code
+sourceIdGeneration:
+  mode: MANUAL
+attributes:
+- _type: EntityAttribute
+  _name: Code
+  label: Code
+  physicalName: GR_CODE
+  dataType: String
+  length: 40
+  mandatory: true
+  description: 'Natural key of the rule; its prefix follows the category: DQ-, PRIV-, SEC-, RET-, REF-, MDM-, META-, AI-,
+    STW-, MOD-, entered by the author and never changed (for example PRIV-003).'
+  documentation: |
+    **Definition.** Natural key of the rule; its prefix follows the category: DQ-, PRIV-, SEC-, RET-, REF-, MDM-, META-, AI-, STW-, MOD-, entered by the author and never changed (for example PRIV-003).
+
+    **Format / type.** String(40); primary key, entered by the source and never changed; mandatory (checked before consolidation).
+  mandatoryValidationScope: PRE_CONSO
+- _type: EntityAttribute
+  _name: Title
+  label: Title
+  physicalName: GR_TITLE
+  dataType: String
+  length: 200
+  mandatory: true
+  description: Short title of the rule.
+  documentation: |
+    **Definition.** Short title of the rule.
+
+    **Format / type.** String(200); mandatory (checked before consolidation).
+  mandatoryValidationScope: PRE_CONSO
+- _type: EntityAttribute
+  _name: Statement
+  label: Statement
+  physicalName: GR_STATEMENT
+  dataType: String
+  length: 4000
+  mandatory: true
+  description: Normative text of the rule, an imperative sentence in RFC 2119 style (MUST, SHOULD, MAY).
+  documentation: |
+    **Definition.** Normative text of the rule, an imperative sentence in RFC 2119 style (MUST, SHOULD, MAY).
+
+    **Format / type.** String(4000); mandatory (checked before consolidation).
+  mandatoryValidationScope: PRE_CONSO
+- _type: EntityAttribute
+  _name: Rationale
+  label: Rationale
+  physicalName: GR_RATIONALE
+  dataType: String
+  length: 4000
+  mandatory: false
+  description: 'Why the rule exists: the risk it addresses or the regulation it serves.'
+  documentation: |
+    **Definition.** Why the rule exists: the risk it addresses or the regulation it serves.
+
+    **Format / type.** String(4000); optional.
+- _type: EntityAttribute
+  _name: RequirementLevel
+  label: Requirement level
+  physicalName: GR_LEVEL
+  dataType: GovernanceRules.list_of_values.RequirementLevel
+  lovValidationScope: PRE_CONSO
+  mandatory: true
+  description: Strength of the rule, code MUST (Must), SHOULD (Should) or MAY (May), as in RFC 2119.
+  documentation: |
+    **Definition.** Strength of the rule, code MUST (Must), SHOULD (Should) or MAY (May), as in RFC 2119.
+
+    **Format / type.** List of values [Requirement level](doc://Lov:RequirementLevel); mandatory (checked before consolidation).
+
+    **Allowed values.**
+
+    - `MUST` Must: Mandatory: every design in scope applies the rule.
+    - `SHOULD` Should: Expected: apply the rule unless there is a valid reason, and state that reason.
+    - `MAY` May: Optional: apply the rule when it helps.
+
+    **Source / transformation.** Value checked against the list of values.
+  mandatoryValidationScope: PRE_CONSO
+- _type: EntityAttribute
+  _name: Category
+  label: Category
+  physicalName: GR_CATEGORY
+  dataType: GovernanceRules.list_of_values.RuleCategory
+  lovValidationScope: PRE_CONSO
+  mandatory: true
+  description: Category of the rule, code DATA_QUALITY, PRIVACY, SECURITY_ACCESS, RETENTION, REFERENCE_DATA, IDENTITY_MATCHING,
+    METADATA_DOCUMENTATION, AI_USAGE, STEWARDSHIP or MODELING_CONVENTIONS.
+  documentation: |
+    **Definition.** Category of the rule, code DATA_QUALITY, PRIVACY, SECURITY_ACCESS, RETENTION, REFERENCE_DATA, IDENTITY_MATCHING, METADATA_DOCUMENTATION, AI_USAGE, STEWARDSHIP or MODELING_CONVENTIONS.
+
+    **Format / type.** List of values [Rule category](doc://Lov:RuleCategory); mandatory (checked before consolidation).
+
+    **Allowed values.**
+
+    - `DATA_QUALITY` Data quality: Completeness, validity and consistency of data (code prefix DQ-).
+    - `PRIVACY` Privacy: Protection of personal data and data subject rights (code prefix PRIV-).
+    - `SECURITY_ACCESS` Security and access: Access control, need to know and protection of sensitive data (code prefix SEC-).
+    - `RETENTION` Retention: How long data and its history are kept, and how they are purged (code prefix RET-).
+    - `REFERENCE_DATA` Reference data: Use of managed reference data and code standards (code prefix REF-).
+    - `IDENTITY_MATCHING` Identity and matching: Identification, matching and merging of master records (code prefix MDM-).
+    - `METADATA_DOCUMENTATION` Metadata and documentation: Documentation of models and data for people and AI agents (code prefix META-).
+    - `AI_USAGE` AI usage: Use of data by AI agents and AI features (code prefix AI-).
+    - `STEWARDSHIP` Stewardship: Ownership, review and approval of data changes (code prefix STW-).
+    - `MODELING_CONVENTIONS` Modeling conventions: Naming and modeling conventions of data products (code prefix MOD-).
+
+    **Source / transformation.** Value checked against the list of values.
+  mandatoryValidationScope: PRE_CONSO
+- _type: EntityAttribute
+  _name: ImplementationPattern
+  label: Implementation pattern
+  physicalName: GR_PATTERN
+  dataType: GovernanceRules.list_of_values.ImplementationPattern
+  lovValidationScope: PRE_CONSO
+  mandatory: false
+  description: How a designer implements the rule in a data product, code VALIDATION, ENRICHER, PRIVILEGE_ROW_FILTER, MATCHING_SURVIVORSHIP,
+    WORKFLOW, RETENTION_POLICY, DESCRIPTION_AI_INSTRUCTION, NAMING_CONVENTION or REFERENCE_ENTITY.
+  documentation: |
+    **Definition.** How a designer implements the rule in a data product, code VALIDATION, ENRICHER, PRIVILEGE_ROW_FILTER, MATCHING_SURVIVORSHIP, WORKFLOW, RETENTION_POLICY, DESCRIPTION_AI_INSTRUCTION, NAMING_CONVENTION or REFERENCE_ENTITY.
+
+    **Format / type.** List of values [Implementation pattern](doc://Lov:ImplementationPattern); optional.
+
+    **Allowed values.**
+
+    - `VALIDATION` Validation: Implement the rule as a validation (SemQL, plugin, mandatory, list of values or unique key).
+    - `ENRICHER` Enricher: Implement the rule as an enricher that computes, normalizes or standardizes values.
+    - `PRIVILEGE_ROW_FILTER` Privilege or row filter: Implement the rule with privilege grants: entity and attribute access, row filters.
+    - `MATCHING_SURVIVORSHIP` Matching and survivorship: Implement the rule in match rules, merge thresholds or survivorship rules.
+    - `WORKFLOW` Workflow: Implement the rule as a workflow, for example an approval before a change is certified.
+    - `RETENTION_POLICY` Retention policy: Implement the rule with a data retention policy or historization settings.
+    - `DESCRIPTION_AI_INSTRUCTION` Description and AI instruction: Implement the rule in the descriptions of the model, including the AI agent instructions.
+    - `NAMING_CONVENTION` Naming convention: Implement the rule by following a naming convention for objects, attributes or codes.
+    - `REFERENCE_ENTITY` Reference entity: Implement the rule with a managed reference entity or a list of values instead of free text.
+
+    **Source / transformation.** Value checked against the list of values.
+- _type: EntityAttribute
+  _name: ImplementationGuidance
+  label: Implementation guidance
+  physicalName: GR_GUIDANCE
+  dataType: String
+  length: 4000
+  mandatory: false
+  description: 'Concrete guidance for the designer: what to build in the data product to comply with the rule.'
+  documentation: |
+    **Definition.** Concrete guidance for the designer: what to build in the data product to comply with the rule.
+
+    **Format / type.** String(4000); optional.
+- _type: EntityAttribute
+  _name: Example
+  label: Example
+  physicalName: GR_EXAMPLE
+  dataType: String
+  length: 4000
+  mandatory: false
+  description: An example of a compliant implementation or value.
+  documentation: |
+    **Definition.** An example of a compliant implementation or value.
+
+    **Format / type.** String(4000); optional.
+- _type: EntityAttribute
+  _name: LifecycleStatus
+  label: Status
+  physicalName: GR_STATUS
+  dataType: GovernanceRules.list_of_values.LifecycleStatus
+  lovValidationScope: PRE_CONSO
+  mandatory: true
+  description: Lifecycle status, code DRAFT (Draft), IN_REVIEW (In review), APPROVED (Approved), RETIREMENT_REQUESTED (Retirement
+    requested) or RETIRED (Retired). Changed by the Rule review workflow.
+  documentation: |
+    **Definition.** Lifecycle status, code DRAFT (Draft), IN_REVIEW (In review), APPROVED (Approved), RETIREMENT_REQUESTED (Retirement requested) or RETIRED (Retired). Changed by the Rule review workflow.
+
+    **Format / type.** List of values [Status](doc://Lov:LifecycleStatus); mandatory (checked before consolidation).
+
+    **Allowed values.**
+
+    - `DRAFT` Draft: Being written by a steward; not applied.
+    - `IN_REVIEW` In review: New or changed rule submitted for approval in the Rule review workflow; waiting for the governance owner.
+    - `APPROVED` Approved: Approved by the governance owner; in force from its effective date until its retirement date.
+    - `RETIREMENT_REQUESTED` Retirement requested: Retirement requested in the Rule review workflow, with a retirement date and a reason; waiting for the governance owner.
+    - `RETIRED` Retired: No longer applied; kept for history.
+
+    **Source / transformation.** Computed by the enricher [Approve rule](doc://Entity:GovernanceRule/Enricher:ApproveRule) (in workflow or stepper tasks only); computed by the enricher [Request review](doc://Entity:GovernanceRule/Enricher:RequestReview) (in workflow or stepper tasks only); computed by the enricher [Set draft status](doc://Entity:GovernanceRule/Enricher:SetDraftStatus) (in workflow or stepper tasks only); checked by the validation [Approved rule has a scope](doc://Entity:GovernanceRule/Validation:SemQL.ApprovedRuleHasScope); value checked against the list of values.
+  mandatoryValidationScope: PRE_CONSO
+- _type: EntityAttribute
+  _name: EffectiveDate
+  label: Effective date
+  physicalName: GR_EFFECTIVE
+  dataType: Date
+  mandatory: false
+  description: Date from which the rule applies.
+  documentation: |
+    **Definition.** Date from which the rule applies.
+
+    **Format / type.** Date; optional.
+
+    **Source / transformation.** Computed by the enricher [Approve rule](doc://Entity:GovernanceRule/Enricher:ApproveRule) (in workflow or stepper tasks only); checked by the validation [Retirement date after effective date](doc://Entity:GovernanceRule/Validation:SemQL.RetirementAfterEffective).
+- _type: EntityAttribute
+  _name: RetirementDate
+  label: Retirement date
+  physicalName: GR_RETIREMENT
+  dataType: Date
+  mandatory: false
+  description: Date from which the rule no longer applies; empty while the rule is not retired.
+  documentation: |
+    **Definition.** Date from which the rule no longer applies; empty while the rule is not retired.
+
+    **Format / type.** Date; optional.
+
+    **Source / transformation.** Checked by the validation [Retirement date after effective date](doc://Entity:GovernanceRule/Validation:SemQL.RetirementAfterEffective).
+- _type: EntityAttribute
+  _name: RetirementReason
+  label: Retirement reason
+  physicalName: GR_RET_REASON
+  dataType: String
+  length: 1000
+  mandatory: false
+  description: Why the rule is retired, entered when the retirement is requested.
+  documentation: |
+    **Definition.** Why the rule is retired, entered when the retirement is requested.
+
+    **Format / type.** String(1000); optional.
+- _type: EntityAttribute
+  _name: ApprovedOn
+  label: Approved on
+  physicalName: GR_APPROVED_ON
+  dataType: Date
+  mandatory: false
+  description: Date of the last approval by the governance owner.
+  documentation: |
+    **Definition.** Date of the last approval by the governance owner.
+
+    **Format / type.** Date; optional.
+
+    **Source / transformation.** Computed by the enricher [Approve rule](doc://Entity:GovernanceRule/Enricher:ApproveRule) (in workflow or stepper tasks only).
+- _type: EntityAttribute
+  _name: ApprovedBy
+  label: Approved by
+  physicalName: GR_APPROVED_BY
+  dataType: String
+  length: 128
+  mandatory: false
+  description: User who gave the last approval.
+  documentation: |
+    **Definition.** User who gave the last approval.
+
+    **Format / type.** String(128); optional.
+
+    **Source / transformation.** Computed by the enricher [Approve rule](doc://Entity:GovernanceRule/Enricher:ApproveRule) (in workflow or stepper tasks only).
+- _type: EntityAttribute
+  _name: InForce
+  label: In force
+  physicalName: GR_IN_FORCE
+  dataType: Boolean
+  length: 1
+  mandatory: false
+  description: 'Computed: true when the status is APPROVED, the effective date is reached and the retirement date, if any,
+    is not reached. Computed when the rule is certified.'
+  documentation: |
+    **Definition.** Computed: true when the status is APPROVED, the effective date is reached and the retirement date, if any, is not reached. Computed when the rule is certified.
+
+    **Format / type.** Boolean; optional.
+
+    **Source / transformation.** Computed by the enricher [Compute In force](doc://Entity:GovernanceRule/Enricher:ComputeInForce) (before consolidation).

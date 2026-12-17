@@ -1,0 +1,14 @@
+# ImplementationStatus: list of values of the GovernanceRules data product. Whether a data product still implements a rule.
+_package: GovernanceRules.list_of_values
+_type: LOVType
+_name: ImplementationStatus
+label: Implementation status
+description: Whether the model object still cites the rule at the last build reported by the data product.
+length: 10
+lovValues:
+- code: ACTIVE
+  label: Active
+  description: Cited by the object at the last reported build.
+- code: REMOVED
+  label: Removed
+  description: No longer cited at the last reported build of the data product; kept for history.

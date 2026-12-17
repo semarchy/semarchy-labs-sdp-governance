@@ -1,0 +1,35 @@
+# GovernancePolicyHasOwnerBody: reference of the GovernanceRules accelerator.
+_package: GovernanceRules.references
+_type: Reference
+_name: GovernancePolicyHasOwnerBody
+label: Owner of the policy
+physicalName: FK_GP_OWNER
+deletePropagation: RESTRICT
+validationScope: PRE_CONSO
+oneToMany: false
+fromEntity: GovernanceRules.entities.GovernancePolicy.GovernancePolicy
+fromRoleName: OwnedPolicies
+fromRoleLabel: Owned policy
+fromRolePluralLabel: Owned policies
+toEntity: GovernanceRules.entities.GovernanceBody.GovernanceBody
+toRoleName: OwnerBody
+toRoleLabel: Owner
+toRolePhysicalName: GP_OWNER
+foreignAttribute:
+  _type: ForeignAttribute
+  _name: OwnerBody
+  label: Owner
+  entity: GovernanceRules.entities.GovernancePolicy.GovernancePolicy
+  physicalName: GP_OWNER
+  description: The governance body that owns the policy.
+  documentation: |
+    **Definition.** The governance body that owns the policy.
+
+    **Format / type.** Reference to one [Governance body](doc://Entity:GovernanceBody), through the relationship [Owner of the policy](doc://Reference:GovernancePolicyHasOwnerBody); optional.
+description: The governance body that owns the policy.
+documentation: |
+  **Definition.** The governance body that owns the policy.
+
+  **Cardinality.** Each [Policy](doc://Entity:GovernancePolicy) points to at most one [Governance body](doc://Entity:GovernanceBody) (role *Owner*); a governance body has any number of owned policies.
+
+  **Integrity.** The reference is optional and checked before consolidation; deletion RESTRICT: a governance body cannot be deleted while records point to it.

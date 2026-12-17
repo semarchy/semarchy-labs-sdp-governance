@@ -1,0 +1,101 @@
+# GovernanceBody: entity of the GovernanceRules accelerator. A body that owns rules and policies: a council, an office or a role (for example DPO, the Data Governance Council).
+_package: GovernanceRules.entities.GovernanceBody
+_type: Entity
+_name: GovernanceBody
+label: Governance body
+pluralLabel: Governance bodies
+physicalTableName: GOV_BODY
+entityType: BASIC
+description: 'A body that owns rules and policies: a council, an office or a role (for example DPO, the Data Governance Council).'
+documentation: |
+  **Definition.** A body that owns rules and policies: a council, an office or a role (for example DPO, the Data Governance Council).
+
+  **Sources and certification.** Basic entity (no match and merge): each record is its own golden record. Key: [Code](doc://Entity:GovernanceBody/Attribute:Code), entered by the source or the steward, never changed. Publishers: Governance app (authoring) (`GOV`), Data product repository (design scan) (`REPO`), Initial corpus load (`SEED`).
+
+  **Owner / steward.** Governance owner, Chief Data Officer office (`GovernanceOwner`) / governance steward, rule author (`GovernanceSteward`).
+
+  **Access.** Read and write: `GovernanceSteward`, `semarchyAdmin`; read only: `GovernanceAgent`, `GovernanceOwner`, `GovernanceReader`, `demo`, `demosemarchy`.
+
+  **Classification and retention.** Retention policy GovernanceRetention: golden history 10 years, deleted records 2 years, source records 1 year, errors 6 months.
+
+  **Related entities.**
+
+  - [Owned policies](doc://Reference:GovernancePolicyHasOwnerBody): the [Policies](doc://Entity:GovernancePolicy) that point to it.
+  - [Owned rules](doc://Reference:GovernanceRuleHasOwnerBody): the [Governance rules](doc://Entity:GovernanceRule) that point to it.
+historizeGolden: false
+historizeMaster: false
+enableDelete: true
+primaryKey: GovernanceRules.entities.GovernanceBody.GovernanceBody.Code
+sourceIdGeneration:
+  mode: MANUAL
+attributes:
+- _type: EntityAttribute
+  _name: Code
+  label: Code
+  physicalName: GB_CODE
+  dataType: String
+  length: 40
+  mandatory: true
+  description: Natural key of the governance body, entered by the author and never changed (for example DPO).
+  documentation: |
+    **Definition.** Natural key of the governance body, entered by the author and never changed (for example DPO).
+
+    **Format / type.** String(40); primary key, entered by the source and never changed; mandatory (checked before consolidation).
+  mandatoryValidationScope: PRE_CONSO
+- _type: EntityAttribute
+  _name: Name
+  label: Name
+  physicalName: GB_NAME
+  dataType: String
+  length: 200
+  mandatory: true
+  description: Name of the body.
+  documentation: |
+    **Definition.** Name of the body.
+
+    **Format / type.** String(200); mandatory (checked before consolidation).
+  mandatoryValidationScope: PRE_CONSO
+- _type: EntityAttribute
+  _name: Type
+  label: Type
+  physicalName: GB_TYPE
+  dataType: GovernanceRules.list_of_values.GovernanceBodyType
+  lovValidationScope: PRE_CONSO
+  mandatory: false
+  description: Kind, code COUNCIL, OFFICE or ROLE.
+  documentation: |
+    **Definition.** Kind, code COUNCIL, OFFICE or ROLE.
+
+    **Format / type.** List of values [Governance body type](doc://Lov:GovernanceBodyType); optional.
+
+    **Allowed values.**
+
+    - `COUNCIL` Council: A committee of several members that decides collectively, for example the Data Governance Council.
+    - `OFFICE` Office: A permanent organisational unit, for example the Chief Data Officer office.
+    - `ROLE` Role: A single accountable function held by one person, for example the Data Protection Officer.
+
+    **Source / transformation.** Value checked against the list of values.
+- _type: EntityAttribute
+  _name: ContactEmail
+  label: Contact email
+  physicalName: GB_EMAIL
+  dataType: String
+  length: 200
+  mandatory: false
+  description: Email address to contact the body.
+  documentation: |
+    **Definition.** Email address to contact the body.
+
+    **Format / type.** String(200); optional.
+- _type: EntityAttribute
+  _name: Description
+  label: Description
+  physicalName: GB_DESCRIPTION
+  dataType: String
+  length: 4000
+  mandatory: false
+  description: Mission of the body.
+  documentation: |
+    **Definition.** Mission of the body.
+
+    **Format / type.** String(4000); optional.

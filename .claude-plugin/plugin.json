@@ -1,0 +1,18 @@
+{
+  "name": "sdp-governance",
+  "version": "0.4.0",
+  "description": "Check a Semarchy data product design against the company's governance rules (GovernanceRules data product, through its MCP server) and report, after each build, which objects implement which rule.",
+  "author": {
+    "name": "Semarchy",
+    "url": "https://www.semarchy.com"
+  },
+  "homepage": "https://github.com/semarchy/semarchy-labs-sdp-governance",
+  "repository": "https://github.com/semarchy/semarchy-labs-sdp-governance",
+  "license": "Apache-2.0",
+  "keywords": [
+    "semarchy",
+    "governance",
+    "mdm",
+    "data-product"
+  ]
+}

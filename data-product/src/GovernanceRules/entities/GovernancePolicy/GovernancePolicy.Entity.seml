@@ -1,0 +1,104 @@
+# GovernancePolicy: entity of the GovernanceRules accelerator. A governance policy that groups related rules (for example the privacy policy), owned by a governance body.
+_package: GovernanceRules.entities.GovernancePolicy
+_type: Entity
+_name: GovernancePolicy
+label: Policy
+pluralLabel: Policies
+physicalTableName: GOV_POLICY
+entityType: BASIC
+description: A governance policy that groups related rules (for example the privacy policy), owned by a governance body.
+documentation: |
+  **Definition.** A governance policy that groups related rules (for example the privacy policy), owned by a governance body.
+
+  **Sources and certification.** Basic entity (no match and merge): each record is its own golden record. Key: [Code](doc://Entity:GovernancePolicy/Attribute:Code), entered by the source or the steward, never changed. Publishers: Governance app (authoring) (`GOV`), Data product repository (design scan) (`REPO`), Initial corpus load (`SEED`).
+
+  **Owner / steward.** Governance owner, Chief Data Officer office (`GovernanceOwner`) / governance steward, rule author (`GovernanceSteward`).
+
+  **Access.** Read and write: `GovernanceSteward`, `semarchyAdmin`; read only: `GovernanceAgent`, `GovernanceOwner`, `GovernanceReader`, `demo`, `demosemarchy`. Row filter (only part of the records visible) for `GovernanceAgent`, `GovernanceReader`.
+
+  **Classification and retention.** Retention policy GovernanceRetention: golden history 10 years, deleted records 2 years, source records 1 year, errors 6 months.
+
+  **Related entities.**
+
+  - [Owner](doc://Reference:GovernancePolicyHasOwnerBody): one [Governance body](doc://Entity:GovernanceBody).
+  - [Rules](doc://Reference:GovernanceRuleHasPolicy): the [Governance rules](doc://Entity:GovernanceRule) that point to it.
+historizeGolden: false
+historizeMaster: false
+enableDelete: true
+primaryKey: GovernanceRules.entities.GovernancePolicy.GovernancePolicy.Code
+sourceIdGeneration:
+  mode: MANUAL
+attributes:
+- _type: EntityAttribute
+  _name: Code
+  label: Code
+  physicalName: GP_CODE
+  dataType: String
+  length: 40
+  mandatory: true
+  description: Natural key of the policy, entered by the author and never changed (for example POL-PRIV).
+  documentation: |
+    **Definition.** Natural key of the policy, entered by the author and never changed (for example POL-PRIV).
+
+    **Format / type.** String(40); primary key, entered by the source and never changed; mandatory (checked before consolidation).
+  mandatoryValidationScope: PRE_CONSO
+- _type: EntityAttribute
+  _name: Name
+  label: Name
+  physicalName: GP_NAME
+  dataType: String
+  length: 200
+  mandatory: true
+  description: Name of the policy.
+  documentation: |
+    **Definition.** Name of the policy.
+
+    **Format / type.** String(200); mandatory (checked before consolidation).
+  mandatoryValidationScope: PRE_CONSO
+- _type: EntityAttribute
+  _name: Description
+  label: Description
+  physicalName: GP_DESCRIPTION
+  dataType: String
+  length: 4000
+  mandatory: false
+  description: What the policy covers.
+  documentation: |
+    **Definition.** What the policy covers.
+
+    **Format / type.** String(4000); optional.
+- _type: EntityAttribute
+  _name: Purpose
+  label: Purpose
+  physicalName: GP_PURPOSE
+  dataType: String
+  length: 4000
+  mandatory: false
+  description: The objective of the policy.
+  documentation: |
+    **Definition.** The objective of the policy.
+
+    **Format / type.** String(4000); optional.
+- _type: EntityAttribute
+  _name: LifecycleStatus
+  label: Status
+  physicalName: GP_STATUS
+  dataType: GovernanceRules.list_of_values.LifecycleStatus
+  lovValidationScope: PRE_CONSO
+  mandatory: false
+  description: Lifecycle status, code DRAFT (Draft), IN_REVIEW (In review), APPROVED (Approved), RETIREMENT_REQUESTED (Retirement
+    requested) or RETIRED (Retired).
+  documentation: |
+    **Definition.** Lifecycle status, code DRAFT (Draft), IN_REVIEW (In review), APPROVED (Approved), RETIREMENT_REQUESTED (Retirement requested) or RETIRED (Retired).
+
+    **Format / type.** List of values [Status](doc://Lov:LifecycleStatus); optional.
+
+    **Allowed values.**
+
+    - `DRAFT` Draft: Being written by a steward; not applied.
+    - `IN_REVIEW` In review: New or changed rule submitted for approval in the Rule review workflow; waiting for the governance owner.
+    - `APPROVED` Approved: Approved by the governance owner; in force from its effective date until its retirement date.
+    - `RETIREMENT_REQUESTED` Retirement requested: Retirement requested in the Rule review workflow, with a retirement date and a reason; waiting for the governance owner.
+    - `RETIRED` Retired: No longer applied; kept for history.
+
+    **Source / transformation.** Value checked against the list of values.

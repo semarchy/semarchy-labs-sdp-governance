@@ -1,0 +1,35 @@
+# RuleScopeHasDataClassification: reference of the GovernanceRules accelerator.
+_package: GovernanceRules.references
+_type: Reference
+_name: RuleScopeHasDataClassification
+label: Classification of the scope
+physicalName: FK_RS_CLASS
+deletePropagation: RESTRICT
+validationScope: PRE_CONSO
+oneToMany: false
+fromEntity: GovernanceRules.entities.RuleScope.RuleScope
+fromRoleName: RuleScopes
+fromRoleLabel: Rule scope
+fromRolePluralLabel: Rule scopes
+toEntity: GovernanceRules.entities.DataClassification.DataClassification
+toRoleName: DataClassification
+toRoleLabel: Classification
+toRolePhysicalName: RS_CLASS
+foreignAttribute:
+  _type: ForeignAttribute
+  _name: DataClassification
+  label: Classification
+  entity: GovernanceRules.entities.RuleScope.RuleScope
+  physicalName: RS_CLASS
+  description: Data classification of the scope row; empty means any classification.
+  documentation: |
+    **Definition.** Data classification of the scope row; empty means any classification.
+
+    **Format / type.** Reference to one [Data classification](doc://Entity:DataClassification), through the relationship [Classification of the scope](doc://Reference:RuleScopeHasDataClassification); optional.
+description: Data classification of the scope row; empty means any classification.
+documentation: |
+  **Definition.** Data classification of the scope row; empty means any classification.
+
+  **Cardinality.** Each [Rule scope](doc://Entity:RuleScope) points to at most one [Data classification](doc://Entity:DataClassification) (role *Classification*); a data classification has any number of rule scopes.
+
+  **Integrity.** The reference is optional and checked before consolidation; deletion RESTRICT: a data classification cannot be deleted while records point to it.

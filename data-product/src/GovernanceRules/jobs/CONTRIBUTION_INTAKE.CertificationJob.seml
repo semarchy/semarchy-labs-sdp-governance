@@ -1,0 +1,26 @@
+# CONTRIBUTION_INTAKE: certification job of the GovernanceRules data product. Certifies the contributions loaded by data quality audits (dq-report): proposed rules (status IN_REVIEW) and governance gap requests; its completed batch starts the Rule review and Contribution review workflows.
+_package: GovernanceRules.jobs
+_type: CertificationJob
+_name: CONTRIBUTION_INTAKE
+jobType: INTEGRATION
+queueName: GovernanceRules
+description: Certifies the contributions loaded by data quality audits (dq-report, role GovernanceContributor) - proposed rules (status IN_REVIEW) and governance gap requests; its completed batch starts the Rule review and Contribution review workflows.
+modelTasks:
+- _type: ModelJobTask
+  _name: GovernanceRule
+  entity: GovernanceRules.entities.GovernanceRule.GovernanceRule
+  sourceDataEnrichmentEnabled: true
+  sourceValidationEnabled: true
+  matchEnabled: true
+  consolidationEnabled: true
+  consolidatedDataEnrichmentEnabled: true
+  postConsoValidationEnabled: true
+- _type: ModelJobTask
+  _name: GovernanceGapRequest
+  entity: GovernanceRules.entities.GovernanceGapRequest.GovernanceGapRequest
+  sourceDataEnrichmentEnabled: true
+  sourceValidationEnabled: true
+  matchEnabled: true
+  consolidationEnabled: true
+  consolidatedDataEnrichmentEnabled: true
+  postConsoValidationEnabled: true

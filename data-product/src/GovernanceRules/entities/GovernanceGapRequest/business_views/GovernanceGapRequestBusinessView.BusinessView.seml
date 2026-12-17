@@ -1,0 +1,43 @@
+# GovernanceGapRequestBusinessView: business view of the GovernanceRules data product.
+_package: GovernanceRules.entities.GovernanceGapRequest.business_views
+_type: BusinessView
+_name: GovernanceGapRequestBusinessView
+entity: GovernanceRules.entities.GovernanceGapRequest.GovernanceGapRequest
+rootLabel: Contribution requests
+rootPluralLabel: Contribution requests
+displayRootNodeAs: ICON_LABEL
+rootBusinessViewEntity:
+  _type: BusinessViewEntity
+  _name: GovernanceGapRequest
+  entity: GovernanceRules.entities.GovernanceGapRequest.GovernanceGapRequest
+  actionSet: GovernanceRules.entities.GovernanceGapRequest.action_sets.GovernanceGapRequestActionSet
+  collection: GovernanceRules.entities.GovernanceGapRequest.collection_views.GovernanceGapRequestCollectionView
+  form: GovernanceRules.entities.GovernanceGapRequest.forms.GovernanceGapRequestForm
+  displayCard: GovernanceRules.entities.GovernanceGapRequest.display_cards.GovernanceGapRequestDisplayCard
+  outlineVisible: false
+  displayRecordCount: ALWAYS
+  businessEntitySearchConfigs:
+    - _name: CustomFormConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: CUSTOM_FORM
+      customForm: GovernanceRules.entities.GovernanceGapRequest.search_forms.GovernanceGapRequestSearchForm
+    - _name: TextConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: TEXT
+    - _name: FormConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: BY_FORM
+    - _name: AdvancedConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: ADVANCED
+    - _name: SemqlConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: SEMQL
+  overrideDefaultSort: true
+  sortExpression: RequestedOn desc
+  enableUserDefinedSort: true
+  listAllowed: true
+  tableAllowed: true
+  gridAllowed: false
+enableHierarchyView: false
+useHierarchyOnOpen: false

@@ -1,0 +1,36 @@
+# RuleCitationHasRegulation: reference of the GovernanceRules accelerator. The regulation or standard cited.
+_package: GovernanceRules.references
+_type: Reference
+_name: RuleCitationHasRegulation
+label: Regulation of the citation
+physicalName: FK_RC_REGULATION
+deletePropagation: RESTRICT
+validationScope: PRE_CONSO
+oneToMany: true
+fromEntity: GovernanceRules.entities.RuleCitation.RuleCitation
+fromRoleName: Citations
+fromRoleLabel: Citation
+fromRolePluralLabel: Citations
+toEntity: GovernanceRules.entities.Regulation.Regulation
+toRoleName: Regulation
+toRoleLabel: Regulation
+toRolePhysicalName: RC_REGULATION
+foreignAttribute:
+  _type: ForeignAttribute
+  _name: Regulation
+  label: Regulation
+  entity: GovernanceRules.entities.RuleCitation.RuleCitation
+  physicalName: RC_REGULATION
+  description: The regulation or standard cited.
+  documentation: |
+    **Definition.** The regulation or standard cited.
+
+    **Format / type.** Reference to one [Regulation or standard](doc://Entity:Regulation), through the relationship [Regulation of the citation](doc://Reference:RuleCitationHasRegulation); mandatory.
+description: The regulation or standard cited.
+documentation: |
+  **Definition.** The regulation or standard cited.
+
+  **Cardinality.** Each [Citation](doc://Entity:RuleCitation) points to at most one [Regulation or standard](doc://Entity:Regulation) (role *Regulation*); a regulation or standard has any number of citations.
+
+  **Integrity.** The reference is mandatory and checked before consolidation; deletion RESTRICT: a regulation or standard cannot be deleted while records point to it.
+mandatoryValidationLabel: A RuleCitation needs a regulation.

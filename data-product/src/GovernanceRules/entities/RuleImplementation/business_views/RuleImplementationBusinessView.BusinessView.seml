@@ -1,0 +1,32 @@
+# RuleImplementationBusinessView: business view on RuleImplementation of the GovernanceRules accelerator.
+_package: GovernanceRules.entities.RuleImplementation.business_views
+_type: BusinessView
+_name: RuleImplementationBusinessView
+entity: GovernanceRules.entities.RuleImplementation.RuleImplementation
+rootLabel: Implementations
+rootPluralLabel: Implementations
+displayRootNodeAs: ICON_LABEL
+rootBusinessViewEntity:
+  _type: BusinessViewEntity
+  _name: RuleImplementation
+  entity: GovernanceRules.entities.RuleImplementation.RuleImplementation
+  collection: GovernanceRules.entities.RuleImplementation.collection_views.RuleImplementationCollectionView
+  form: GovernanceRules.entities.RuleImplementation.forms.RuleImplementationForm
+  displayCard: GovernanceRules.entities.RuleImplementation.display_cards.RuleImplementationDisplayCard
+  outlineVisible: false
+  displayRecordCount: ALWAYS
+  businessEntitySearchConfigs:
+    - _name: TextConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: TEXT
+    - _name: AdvancedConfig
+      _type: BusinessEntitySearchTypeConfig
+      searchType: ADVANCED
+  overrideDefaultSort: true
+  sortExpression: DataProduct asc, ObjectName asc
+  enableUserDefinedSort: true
+  listAllowed: true
+  tableAllowed: true
+  gridAllowed: false
+enableHierarchyView: false
+useHierarchyOnOpen: false

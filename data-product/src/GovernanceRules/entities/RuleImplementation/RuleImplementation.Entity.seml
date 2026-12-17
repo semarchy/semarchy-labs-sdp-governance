@@ -1,0 +1,158 @@
+# RuleImplementation: entity of the GovernanceRules accelerator. A model object of a data product that implements a governance rule, as cited in its description.
+_package: GovernanceRules.entities.RuleImplementation
+_type: Entity
+_name: RuleImplementation
+label: Implementation
+pluralLabel: Implementations
+physicalTableName: GOV_RULE_IMPL
+entityType: BASIC
+description: 'A model object of a data product (entity, attribute, reference, validation, enricher, role grant) that implements a governance rule, as cited in its description (rule META-002). Loaded from a scan of the data product repository, it answers "what depends on this rule?". Owner: governance owner (GovernanceOwner). Steward: governance steward (GovernanceSteward).'
+documentation: |
+  **Definition.** A model object of a data product (entity, attribute, reference, validation, enricher, role grant) that implements a governance rule, as cited in its description (rule META-002). Loaded from a scan of the data product repository, it answers "what depends on this rule?".
+
+  **Sources and certification.** Basic entity (no match and merge): each record is its own golden record. Key: [ID](doc://Entity:RuleImplementation/Attribute:ID), entered by the source or the steward, never changed. Publishers: Governance app (authoring) (`GOV`), Data product repository (design scan) (`REPO`), Initial corpus load (`SEED`).
+
+  **Owner / steward.** Governance owner (`GovernanceOwner`) / governance steward (`GovernanceSteward`).
+
+  **Access.** Read and write: `semarchyAdmin`; read only: `GovernanceAgent`, `GovernanceOwner`, `GovernanceReader`, `GovernanceSteward`, `demo`, `demosemarchy`. Row filter (only part of the records visible) for `GovernanceAgent`, `GovernanceReader`.
+
+  **Classification and retention.** Retention policy GovernanceRetention: golden history 10 years, deleted records 2 years, source records 1 year, errors 6 months.
+
+  **Related entities.**
+
+  - [Rule](doc://Reference:RuleImplementationHasRule): one [Governance rule](doc://Entity:GovernanceRule).
+historizeGolden: false
+historizeMaster: false
+enableDelete: true
+primaryKey: GovernanceRules.entities.RuleImplementation.RuleImplementation.ID
+sourceIdGeneration:
+  mode: MANUAL
+attributes:
+- _type: EntityAttribute
+  _name: ID
+  label: ID
+  physicalName: RI_ID
+  dataType: String
+  length: 400
+  mandatory: false
+  description: 'Natural key of the implementation: rule code, data product and object name (for example REF-004|Customer360|Country.ApprovedForBusiness), so that a new scan of the repository updates the same record.'
+  documentation: |
+    **Definition.** Natural key of the implementation: rule code, data product and object name (for example REF-004|Customer360|Country.ApprovedForBusiness), so that a new scan of the repository updates the same record.
+
+    **Format / type.** String(400); primary key, entered by the source and never changed.
+- _type: EntityAttribute
+  _name: DataProduct
+  label: Data product
+  physicalName: RI_DATA_PRODUCT
+  dataType: String
+  length: 80
+  mandatory: true
+  mandatoryValidationScope: PRE_CONSO
+  description: Data product that holds the implementing object, for example Customer360.
+  documentation: |
+    **Definition.** Data product that holds the implementing object, for example Customer360.
+
+    **Format / type.** String(80); mandatory (checked before consolidation).
+- _type: EntityAttribute
+  _name: ObjectType
+  label: Object type
+  physicalName: RI_OBJECT_TYPE
+  dataType: String
+  length: 60
+  mandatory: true
+  mandatoryValidationScope: PRE_CONSO
+  description: Kind of model object, for example Attribute, Validation, Enricher or Role grant.
+  documentation: |
+    **Definition.** Kind of model object, for example Attribute, Validation, Enricher or Role grant.
+
+    **Format / type.** String(60); mandatory (checked before consolidation).
+- _type: EntityAttribute
+  _name: ObjectName
+  label: Object
+  physicalName: RI_OBJECT_NAME
+  dataType: String
+  length: 300
+  mandatory: true
+  mandatoryValidationScope: PRE_CONSO
+  description: Technical name of the object, qualified by its entity, for example HealthcareProfessional.Phone.
+  documentation: |
+    **Definition.** Technical name of the object, qualified by its entity, for example HealthcareProfessional.Phone.
+
+    **Format / type.** String(300); mandatory (checked before consolidation).
+- _type: EntityAttribute
+  _name: ObjectLabel
+  label: Business name
+  physicalName: RI_OBJECT_LABEL
+  dataType: String
+  length: 300
+  mandatory: false
+  description: Business label of the object, as users see it in the data app.
+  documentation: |
+    **Definition.** Business label of the object, as users see it in the data app.
+
+    **Format / type.** String(300); optional.
+- _type: EntityAttribute
+  _name: Definition
+  label: Definition
+  physicalName: RI_DEFINITION
+  dataType: String
+  length: 2000
+  mandatory: false
+  description: Business description of the object, as written in the data product, that cites the rule.
+  documentation: |
+    **Definition.** Business description of the object, as written in the data product, that cites the rule.
+
+    **Format / type.** String(2000); optional.
+- _type: EntityAttribute
+  _name: SourceFile
+  label: Source file
+  physicalName: RI_SOURCE_FILE
+  dataType: String
+  length: 500
+  mandatory: false
+  description: Path of the SEML file of the object in the data product repository.
+  documentation: |
+    **Definition.** Path of the SEML file of the object in the data product repository.
+
+    **Format / type.** String(500); optional.
+- _type: EntityAttribute
+  _name: ScannedOn
+  label: Scanned on
+  physicalName: RI_SCANNED_ON
+  dataType: Date
+  mandatory: false
+  description: Date of the repository scan that found the citation.
+  documentation: |
+    **Definition.** Date of the repository scan that found the citation.
+
+    **Format / type.** Date; optional.
+- _type: EntityAttribute
+  _name: Status
+  label: Status
+  physicalName: RI_STATUS
+  dataType: GovernanceRules.list_of_values.ImplementationStatus
+  mandatory: false
+  description: "ACTIVE when the object cited the rule at the last build reported by its data product; REMOVED when a later build no longer cites it."
+  documentation: |
+    **Definition.** ACTIVE when the object cited the rule at the last build reported by its data product; REMOVED when a later build no longer cites it.
+  lovValidationScope: PRE_CONSO
+- _type: EntityAttribute
+  _name: BuildVersion
+  label: Build version
+  physicalName: RI_BUILD_VERSION
+  dataType: String
+  length: 100
+  mandatory: false
+  description: "Version of the data product build that reported the implementation: git commit, tag or build number."
+  documentation: |
+    **Definition.** Version of the data product build that reported the implementation: git commit, tag or build number.
+- _type: EntityAttribute
+  _name: ReportedBy
+  label: Reported by
+  physicalName: RI_REPORTED_BY
+  dataType: String
+  length: 200
+  mandatory: false
+  description: "Who reported the implementation: the user and the tool that ran after the build (governance-check skill, scan_rule_implementations.py)."
+  documentation: |
+    **Definition.** Who reported the implementation: the user and the tool that ran after the build (governance-check skill, scan_rule_implementations.py).

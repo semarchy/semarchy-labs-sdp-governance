@@ -1,0 +1,61 @@
+# GovernanceGapRequestActionSet: action set of the GovernanceRules data product.
+_package: GovernanceRules.entities.GovernanceGapRequest.action_sets
+_type: ActionSet
+_name: GovernanceGapRequestActionSet
+entity: GovernanceRules.entities.GovernanceGapRequest.GovernanceGapRequest
+label: Contribution request
+defaultActionSet: true
+actions:
+  - _type: CreateAction
+    _name: CreateAuthorGovernanceGapRequests
+    label: Create
+    useCustomLabel: true
+    stepper: GovernanceRules.entities.GovernanceGapRequest.steppers.AuthorGovernanceGapRequests
+    createMultiple: false
+    createdRecordType: GOLDEN
+    allowOtherPublishers: true
+    waitDialogEnabled: false
+  - _type: EditAction
+    _name: EditAuthorGovernanceGapRequests
+    label: Edit
+    useCustomLabel: true
+    stepper: GovernanceRules.entities.GovernanceGapRequest.steppers.AuthorGovernanceGapRequests
+    multipleSelectionAllowed: true
+    availableForGoldenData: true
+    availableForMasterData: false
+    availableForErrorData: false
+    waitDialogEnabled: false
+  - _type: MassUpdateAction
+    _name: MassUpdateAuthorGovernanceGapRequests
+    label: Mass update
+    useCustomLabel: true
+    stepper: GovernanceRules.entities.GovernanceGapRequest.steppers.AuthorGovernanceGapRequests
+    availableForGoldenData: true
+    availableForErrorData: false
+    availableForMasterData: false
+    waitDialogEnabled: false
+  - _type: StartWorkflowEntityAction
+    _name: StartContributionReview
+    label: Start review
+    useCustomLabel: true
+    startEvent: GovernanceRules.workflows.ContributionReview.Start
+    waitDialogEnabled: false
+  - _type: ExportAction
+    _name: Export
+    label: Export
+    useCustomLabel: true
+    waitDialogEnabled: false
+  - _type: ImportAction
+    _name: ImportAuthorGovernanceGapRequests
+    label: Import
+    useCustomLabel: true
+    importMode: CREATE_AND_UPDATE
+    stepper: GovernanceRules.entities.GovernanceGapRequest.steppers.AuthorGovernanceGapRequests
+    importedRecordType: GOLDEN
+    allowOtherPublishers: true
+    waitDialogEnabled: false
+  - _type: BrowseGraphAction
+    _name: BrowseGraph
+    label: Browse graph
+    useCustomLabel: true
+    waitDialogEnabled: false

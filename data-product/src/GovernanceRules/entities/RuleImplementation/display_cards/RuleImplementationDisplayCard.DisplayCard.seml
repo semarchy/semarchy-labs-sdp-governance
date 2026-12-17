@@ -1,0 +1,18 @@
+# RuleImplementationDisplayCard: display card on RuleImplementation of the GovernanceRules accelerator.
+_package: GovernanceRules.entities.RuleImplementation.display_cards
+_type: DisplayCard
+_name: RuleImplementationDisplayCard
+entity: GovernanceRules.entities.RuleImplementation.RuleImplementation
+default: true
+primaryTextExpression: COALESCE(ObjectLabel, ObjectName)
+secondaryTextExpression: DataProduct || ' · ' || ObjectType || ' · ' || ObjectName
+primaryImageValueInterpreter: LITERAL
+avatarImageSourceType: URL
+primaryImageAlign: MIDDLE_CENTER
+primaryImageMode: FIT
+primaryImageFallbackValueInterpreter: LITERAL
+primaryImageFallbackSourceType: URL
+avatarImageValueInterpreter: LITERAL
+primaryImageSourceType: URL
+avatarImageAlign: MIDDLE_CENTER
+avatarImageMode: FIT

@@ -1,0 +1,10 @@
+# DecisionApplied: SemQL validation on GovernanceRule of the GovernanceRules data product. Checked on the Approve transition of its review workflow only.
+_package: GovernanceRules.entities.GovernanceRule.validations
+_type: SemQLValidation
+_name: DecisionApplied
+entity: GovernanceRules.entities.GovernanceRule.GovernanceRule
+label: Decision applied
+description: "Rule review only (Approve transition): the rule was opened in the approval step, so the ApproveRule enricher set it to APPROVED (or RETIRED) before the workflow certifies it."
+condition: "LifecycleStatus IN ('APPROVED', 'RETIRED')"
+validationScope: NONE
+validationLabel: "Click the rule in the list of the approval task to open its form, then Approve: opening the form sets the status to Approved, the approval date and the approver."

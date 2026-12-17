@@ -1,0 +1,100 @@
+# BusinessAttributeType: entity of the GovernanceRules accelerator. A business attribute type (for example EMAIL, PHONE, COUNTRY_CODE, NDC), with its default classification, the standard that governs its format and a format...
+_package: GovernanceRules.entities.BusinessAttributeType
+_type: Entity
+_name: BusinessAttributeType
+label: Attribute type
+pluralLabel: Attribute types
+physicalTableName: GOV_ATTR_TYPE
+entityType: BASIC
+description: 'A business attribute type (for example EMAIL, PHONE, COUNTRY_CODE, NDC), with its default classification, the
+  standard that governs its format and a format pattern. Used to scope rules.
+
+
+  AI agent instructions: Classify each new attribute of a design against this list before asking for the applicable rules.'
+documentation: |
+  **Definition.** A business attribute type (for example EMAIL, PHONE, COUNTRY_CODE, NDC), with its default classification, the standard that governs its format and a format pattern. Used to scope rules.
+
+  **Sources and certification.** Basic entity (no match and merge): each record is its own golden record. Key: [Code](doc://Entity:BusinessAttributeType/Attribute:Code), entered by the source or the steward, never changed. Publishers: Governance app (authoring) (`GOV`), Data product repository (design scan) (`REPO`), Initial corpus load (`SEED`).
+
+  **Owner / steward.** Governance owner, Chief Data Officer office (`GovernanceOwner`) / governance steward, rule author (`GovernanceSteward`).
+
+  **Access.** Read and write: `GovernanceSteward`, `semarchyAdmin`; read only: `GovernanceAgent`, `GovernanceOwner`, `GovernanceReader`, `demo`, `demosemarchy`.
+
+  **Classification and retention.** Retention policy GovernanceRetention: golden history 10 years, deleted records 2 years, source records 1 year, errors 6 months.
+
+  **Related entities.**
+
+  - [Default classification](doc://Reference:BusinessAttributeTypeHasDefaultClassification): one [Data classification](doc://Entity:DataClassification).
+  - [Reference standard](doc://Reference:BusinessAttributeTypeHasReferenceStandard): one [Regulation or standard](doc://Entity:Regulation).
+  - [Rule scopes](doc://Reference:RuleScopeHasAttributeType): the [Rule scopes](doc://Entity:RuleScope) that point to it.
+
+  **AI agent instructions.** Classify each new attribute of a design against this list before asking for the applicable rules.
+historizeGolden: false
+historizeMaster: false
+enableDelete: true
+primaryKey: GovernanceRules.entities.BusinessAttributeType.BusinessAttributeType.Code
+sourceIdGeneration:
+  mode: MANUAL
+attributes:
+- _type: EntityAttribute
+  _name: Code
+  label: Code
+  physicalName: AT_CODE
+  dataType: String
+  length: 40
+  mandatory: true
+  description: Natural key of the attribute type, entered by the author and never changed (for example EMAIL).
+  documentation: |
+    **Definition.** Natural key of the attribute type, entered by the author and never changed (for example EMAIL).
+
+    **Format / type.** String(40); primary key, entered by the source and never changed; mandatory (checked before consolidation).
+  mandatoryValidationScope: PRE_CONSO
+- _type: EntityAttribute
+  _name: Name
+  label: Name
+  physicalName: AT_NAME
+  dataType: String
+  length: 200
+  mandatory: true
+  description: Name of the attribute type.
+  documentation: |
+    **Definition.** Name of the attribute type.
+
+    **Format / type.** String(200); mandatory (checked before consolidation).
+  mandatoryValidationScope: PRE_CONSO
+- _type: EntityAttribute
+  _name: Description
+  label: Description
+  physicalName: AT_DESCRIPTION
+  dataType: String
+  length: 4000
+  mandatory: false
+  description: What values of this type hold.
+  documentation: |
+    **Definition.** What values of this type hold.
+
+    **Format / type.** String(4000); optional.
+- _type: EntityAttribute
+  _name: FormatPattern
+  label: Format pattern
+  physicalName: AT_FORMAT
+  dataType: String
+  length: 500
+  mandatory: false
+  description: Regular expression that a valid value matches.
+  documentation: |
+    **Definition.** Regular expression that a valid value matches.
+
+    **Format / type.** String(500); optional.
+- _type: EntityAttribute
+  _name: Example
+  label: Example
+  physicalName: AT_EXAMPLE
+  dataType: String
+  length: 500
+  mandatory: false
+  description: An example of a valid value.
+  documentation: |
+    **Definition.** An example of a valid value.
+
+    **Format / type.** String(500); optional.

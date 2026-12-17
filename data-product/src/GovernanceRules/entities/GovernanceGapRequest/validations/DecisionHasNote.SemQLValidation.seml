@@ -1,0 +1,10 @@
+# DecisionHasNote: SemQL validation on GovernanceGapRequest of the GovernanceRules data product. A decided request (accepted, rejected or duplicate) carries the reason of the decision.
+_package: GovernanceRules.entities.GovernanceGapRequest.validations
+_type: SemQLValidation
+_name: DecisionHasNote
+entity: GovernanceRules.entities.GovernanceGapRequest.GovernanceGapRequest
+label: Decision has a note
+description: "A decided request (accepted, rejected or duplicate) carries the reason of the decision in its review note, so the requester knows why."
+condition: "Status NOT IN ('ACCEPTED', 'REJECTED', 'DUPLICATE') OR ReviewNote IS NOT NULL"
+validationScope: PRE_CONSO
+validationLabel: A decided request needs a review note (the reason of the decision).

@@ -1,0 +1,56 @@
+# AuthorGovernanceGapRequests: stepper of the GovernanceRules data product. Three steps: request, what is missing, evidence.
+_package: GovernanceRules.entities.GovernanceGapRequest.steppers
+_type: Stepper
+_name: AuthorGovernanceGapRequests
+entity: GovernanceRules.entities.GovernanceGapRequest.GovernanceGapRequest
+label: Submit a contribution request
+rootStep:
+  _type: CollectionStep
+  _name: GovernanceGapRequests
+  label: Contribution requests
+  canFinishSubLevel: true
+  enabledOnParentCreate: true
+  enabledOnParentEdit: true
+  formFieldsMode: AUTO
+  linear: false
+  childDeleteType: HARD_DELETE
+  collectionView: GovernanceRules.entities.GovernanceGapRequest.collection_views.GovernanceGapRequestCollectionView
+  defaultDisplayType: TABLE
+  customSortEnabled: false
+  userDefinedSortEnabled: true
+  displayGridAllowed: false
+  displayListAllowed: true
+  displayTableAllowed: true
+  useCustomCollectionLabel: false
+  childSteps:
+  - _type: FormStep
+    _name: RequestStep
+    label: Request
+    canFinishSubLevel: true
+    enabledOnParentCreate: true
+    enabledOnParentEdit: true
+    formFieldsMode: AUTO
+    enableMasterValuePicking: false
+    formTab: GovernanceRules.entities.GovernanceGapRequest.forms.GovernanceGapRequestForm.Request
+    formStepEnrichers:
+      - enricher: GovernanceRules.entities.GovernanceGapRequest.enrichers.StartReview
+        executedOnFormOpen: true
+  - _type: FormStep
+    _name: MissingStep
+    label: What is missing
+    canFinishSubLevel: true
+    enabledOnParentCreate: true
+    enabledOnParentEdit: true
+    formFieldsMode: AUTO
+    enableMasterValuePicking: false
+    formTab: GovernanceRules.entities.GovernanceGapRequest.forms.GovernanceGapRequestForm.Missing
+  - _type: FormStep
+    _name: EvidenceStep
+    label: Evidence
+    canFinishSubLevel: true
+    enabledOnParentCreate: true
+    enabledOnParentEdit: true
+    formFieldsMode: AUTO
+    enableMasterValuePicking: false
+    formTab: GovernanceRules.entities.GovernanceGapRequest.forms.GovernanceGapRequestForm.Evidence
+description: 'A person reports a gap by hand: what is asked, what is missing, the evidence. The decision is taken in the Contribution review workflow, not here.'

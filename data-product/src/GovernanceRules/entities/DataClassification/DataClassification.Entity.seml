@@ -1,0 +1,82 @@
+# DataClassification: entity of the GovernanceRules accelerator. A data sensitivity classification (for example PUBLIC, PERSONAL, SPECIAL_CATEGORY).
+_package: GovernanceRules.entities.DataClassification
+_type: Entity
+_name: DataClassification
+label: Data classification
+pluralLabel: Data classifications
+physicalTableName: GOV_DATA_CLASS
+entityType: BASIC
+description: A data sensitivity classification (for example PUBLIC, PERSONAL, SPECIAL_CATEGORY). Used to scope rules and as
+  the default classification of attribute types.
+documentation: |
+  **Definition.** A data sensitivity classification (for example PUBLIC, PERSONAL, SPECIAL_CATEGORY). Used to scope rules and as the default classification of attribute types.
+
+  **Sources and certification.** Basic entity (no match and merge): each record is its own golden record. Key: [Code](doc://Entity:DataClassification/Attribute:Code), entered by the source or the steward, never changed. Publishers: Governance app (authoring) (`GOV`), Data product repository (design scan) (`REPO`), Initial corpus load (`SEED`).
+
+  **Owner / steward.** Governance owner, Chief Data Officer office (`GovernanceOwner`) / governance steward, rule author (`GovernanceSteward`).
+
+  **Access.** Read and write: `GovernanceSteward`, `semarchyAdmin`; read only: `GovernanceAgent`, `GovernanceOwner`, `GovernanceReader`, `demo`, `demosemarchy`.
+
+  **Classification and retention.** Retention policy GovernanceRetention: golden history 10 years, deleted records 2 years, source records 1 year, errors 6 months.
+
+  **Related entities.**
+
+  - [Attribute types](doc://Reference:BusinessAttributeTypeHasDefaultClassification): the [Attribute types](doc://Entity:BusinessAttributeType) that point to it.
+  - [Rule scopes](doc://Reference:RuleScopeHasDataClassification): the [Rule scopes](doc://Entity:RuleScope) that point to it.
+historizeGolden: false
+historizeMaster: false
+enableDelete: true
+primaryKey: GovernanceRules.entities.DataClassification.DataClassification.Code
+sourceIdGeneration:
+  mode: MANUAL
+attributes:
+- _type: EntityAttribute
+  _name: Code
+  label: Code
+  physicalName: DC_CODE
+  dataType: String
+  length: 40
+  mandatory: true
+  description: Natural key of the classification, entered by the author and never changed (for example PERSONAL).
+  documentation: |
+    **Definition.** Natural key of the classification, entered by the author and never changed (for example PERSONAL).
+
+    **Format / type.** String(40); primary key, entered by the source and never changed; mandatory (checked before consolidation).
+  mandatoryValidationScope: PRE_CONSO
+- _type: EntityAttribute
+  _name: Name
+  label: Name
+  physicalName: DC_NAME
+  dataType: String
+  length: 200
+  mandatory: true
+  description: Name of the classification.
+  documentation: |
+    **Definition.** Name of the classification.
+
+    **Format / type.** String(200); mandatory (checked before consolidation).
+  mandatoryValidationScope: PRE_CONSO
+- _type: EntityAttribute
+  _name: Description
+  label: Description
+  physicalName: DC_DESCRIPTION
+  dataType: String
+  length: 4000
+  mandatory: false
+  description: What data falls under the classification.
+  documentation: |
+    **Definition.** What data falls under the classification.
+
+    **Format / type.** String(4000); optional.
+- _type: EntityAttribute
+  _name: SensitivityRank
+  label: Sensitivity rank
+  physicalName: DC_RANK
+  dataType: Integer
+  mandatory: false
+  description: Sensitivity from 1 (public) to 5 (special category).
+  documentation: |
+    **Definition.** Sensitivity from 1 (public) to 5 (special category).
+
+    **Format / type.** Integer; optional.
+  precision: 10

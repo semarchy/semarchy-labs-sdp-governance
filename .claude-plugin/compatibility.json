@@ -1,0 +1,19 @@
+{
+  "$comment": "Compatibility of sdp-governance (not read by Claude Code): what it requires, what it works with when installed, the versions it was tested with.",
+  "requires": {
+    "node": ">=20",
+    "python": ">=3.9 (PyYAML)",
+    "sem": "*",
+    "GovernanceRules MCP server": "named queries AttributeTypeCatalog, RuleChecklist, RuleDetail"
+  },
+  "optional": {
+    "sdp-data-product": ">=0.6.0 (implements the rules)",
+    "git": "build version of the reported implementations"
+  },
+  "testedWith": {
+    "sdp-data-product": [
+      "0.8.0"
+    ]
+  },
+  "status": "labs"
+}

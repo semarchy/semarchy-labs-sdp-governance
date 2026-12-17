@@ -1,0 +1,80 @@
+# RuleScopeByDataDomainCollectionView: collection view on RuleScope of the GovernanceRules accelerator.
+_package: GovernanceRules.entities.RuleScope.collection_views
+_type: CollectionView
+_name: RuleScopeByDataDomainCollectionView
+description: 'Rule scopes listed under a data domain, with the rule they belong to: the rules that apply to this domain.'
+entity: GovernanceRules.entities.RuleScope.RuleScope
+default: false
+displayCard: GovernanceRules.entities.RuleScope.display_cards.RuleScopeDisplayCard
+gridAllowed: false
+gridColumns: 4
+gridTextPosition: BOTTOM
+gridTileHeight: '1:1'
+gridTileLines: 1
+listAllowed: true
+listItemLines: 1
+listShowDisplayCardAvatar: false
+listShowDivider: true
+tableAllowed: true
+tableDisplayCardColumnLabel: Rule scope
+tableRowLines: 1
+tableShowDisplayCard: true
+tableColumns:
+  - _type: ReferenceColumn
+    _name: FDN_AttributeType
+    documentation: |
+      **Definition.** Attribute type of the scope row; empty means any attribute type.
+
+      **Format / type.** Reference to one [Attribute type](doc://Entity:BusinessAttributeType), through the relationship [Attribute type of the scope](doc://Reference:RuleScopeHasAttributeType); optional.
+    documentationInterpreter: LITERAL
+    value: FDN_AttributeType
+    useCustomLabel: true
+    label: Attribute type
+    dataType: STRING
+    columnAlign: LEFT
+    visibleByDefault: true
+    referencedEntity: GovernanceRules.entities.BusinessAttributeType.BusinessAttributeType
+    componentProperties:
+      hideIfReferenceToParent: '1'
+      hideIfReferenceToParentValueInterpreter: LITERAL
+  - _type: ReferenceColumn
+    _name: FDN_DataClassification
+    documentation: |
+      **Definition.** Data classification of the scope row; empty means any classification.
+
+      **Format / type.** Reference to one [Data classification](doc://Entity:DataClassification), through the relationship [Classification of the scope](doc://Reference:RuleScopeHasDataClassification); optional.
+    documentationInterpreter: LITERAL
+    value: FDN_DataClassification
+    useCustomLabel: true
+    label: Classification
+    dataType: STRING
+    columnAlign: LEFT
+    visibleByDefault: true
+    referencedEntity: GovernanceRules.entities.DataClassification.DataClassification
+    componentProperties:
+      hideIfReferenceToParent: '1'
+      hideIfReferenceToParentValueInterpreter: LITERAL
+  - _type: ReferenceColumn
+    _name: FDN_Rule
+    documentation: |
+      **Definition.** The rule that the scope row applies to. Scope rows belong to their rule and are deleted with it.
+
+      **Format / type.** Reference to one [Governance rule](doc://Entity:GovernanceRule), through the relationship [Rule of the scope](doc://Reference:RuleScopeHasRule); mandatory.
+    documentationInterpreter: LITERAL
+    value: FDN_Rule
+    useCustomLabel: true
+    label: Rule
+    dataType: STRING
+    columnAlign: LEFT
+    visibleByDefault: true
+    referencedEntity: GovernanceRules.entities.GovernanceRule.GovernanceRule
+    componentProperties:
+      hideIfReferenceToParent: '1'
+      hideIfReferenceToParentValueInterpreter: LITERAL
+  - _type: IdColumn
+    _name: ID
+    value: ID
+    useCustomLabel: false
+    dataType: LONG_INTEGER
+    columnAlign: RIGHT
+    visibleByDefault: false

@@ -1,0 +1,23 @@
+# GovernanceContributor: privilege grant of the GovernanceRules data product.
+_package: GovernanceRules.privilege_grants
+_type: DataProductPrivGrant
+_name: GovernanceContributor
+roleName: GovernanceContributor
+description: 'Contributor of governance gaps: a data quality audit (dq-report) or another data product that reports a finding no rule in force covers, an unclear rule or a missing attribute type. Creates, through the REST API only and with the CONTRIBUTION_INTAKE job, proposed rules (status IN_REVIEW, reviewed in Rule review) and governance gap requests. Must never send a rule code that already exists: the contribution tool checks it first. Also reports, after each build of a data product, the model objects that implement a rule (RuleImplementation). Every request is reviewed by the steward and decided by the owner (Contribution review).'
+integrationWsRole: true
+entityPrivGrants:
+- _type: EntityPrivGrant
+  _name: GovernanceGapRequest
+  entity: GovernanceRules.entities.GovernanceGapRequest.GovernanceGapRequest
+  defaultAccessType: READ_WRITE
+  createAllowed: true
+- _type: EntityPrivGrant
+  _name: RuleImplementation
+  entity: GovernanceRules.entities.RuleImplementation.RuleImplementation
+  defaultAccessType: READ_WRITE
+  createAllowed: true
+- _type: EntityPrivGrant
+  _name: GovernanceRule
+  entity: GovernanceRules.entities.GovernanceRule.GovernanceRule
+  defaultAccessType: READ_WRITE
+  createAllowed: true

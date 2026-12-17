@@ -1,0 +1,78 @@
+# RuleImplementationForm: Form on RuleImplementation of the GovernanceRules accelerator.
+_package: GovernanceRules.entities.RuleImplementation.forms
+_type: Form
+_name: RuleImplementationForm
+entity: GovernanceRules.entities.RuleImplementation.RuleImplementation
+default: true
+formTabs:
+  - _type: FormTab
+    _name: RuleImplementation
+    label: Implementation
+    documentationInterpreter: LITERAL
+    visibleValue: '1'
+    visibleValueInterpreter: LITERAL
+    displayFormTabAs: LABEL
+    content:
+      - _type: FormSection
+        _name: Object
+        label: Implementing object
+        layoutDirection: COLUMN
+        content:
+          - _type: TextField
+            _name: ObjectLabel
+            value: ObjectLabel
+            useCustomLabel: false
+            dataType: STRING
+          - _type: TextField
+            _name: Definition
+            value: Definition
+            useCustomLabel: false
+            dataType: STRING
+          - _type: TextField
+            _name: DataProduct
+            value: DataProduct
+            useCustomLabel: false
+            dataType: STRING
+          - _type: TextField
+            _name: ObjectType
+            value: ObjectType
+            useCustomLabel: false
+            dataType: STRING
+          - _type: TextField
+            _name: ObjectName
+            value: ObjectName
+            useCustomLabel: false
+            dataType: STRING
+      - _type: FormSection
+        _name: Links
+        label: Rule and source
+        layoutDirection: COLUMN
+        content:
+          - _type: ReferenceField
+            _name: FDN_Rule
+            documentation: |
+              **Definition.** The governance rule implemented by the model object. Implementations belong to their rule and are deleted with it.
+
+              **Format / type.** Reference to one [Governance rule](doc://Entity:GovernanceRule), through the relationship [Rule of the implementation](doc://Reference:RuleImplementationHasRule); mandatory.
+            documentationInterpreter: LITERAL
+            value: FDN_Rule
+            useCustomLabel: true
+            label: Rule
+            dataType: STRING
+            referencedEntity: GovernanceRules.entities.GovernanceRule.GovernanceRule
+            displayCard: GovernanceRules.entities.GovernanceRule.display_cards.GovernanceRuleDisplayCard
+          - _type: TextField
+            _name: SourceFile
+            value: SourceFile
+            useCustomLabel: false
+            dataType: STRING
+          - _type: DateField
+            _name: ScannedOn
+            value: ScannedOn
+            useCustomLabel: false
+            dataType: DATE
+          - _type: IdField
+            _name: ID
+            value: ID
+            useCustomLabel: false
+            dataType: LONG_INTEGER

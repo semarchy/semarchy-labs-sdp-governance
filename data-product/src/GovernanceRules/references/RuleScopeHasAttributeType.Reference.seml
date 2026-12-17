@@ -1,0 +1,35 @@
+# RuleScopeHasAttributeType: reference of the GovernanceRules accelerator.
+_package: GovernanceRules.references
+_type: Reference
+_name: RuleScopeHasAttributeType
+label: Attribute type of the scope
+physicalName: FK_RS_ATTR_TYPE
+deletePropagation: RESTRICT
+validationScope: PRE_CONSO
+oneToMany: false
+fromEntity: GovernanceRules.entities.RuleScope.RuleScope
+fromRoleName: RuleScopes
+fromRoleLabel: Rule scope
+fromRolePluralLabel: Rule scopes
+toEntity: GovernanceRules.entities.BusinessAttributeType.BusinessAttributeType
+toRoleName: AttributeType
+toRoleLabel: Attribute type
+toRolePhysicalName: RS_ATTR_TYPE
+foreignAttribute:
+  _type: ForeignAttribute
+  _name: AttributeType
+  label: Attribute type
+  entity: GovernanceRules.entities.RuleScope.RuleScope
+  physicalName: RS_ATTR_TYPE
+  description: Attribute type of the scope row; empty means any attribute type.
+  documentation: |
+    **Definition.** Attribute type of the scope row; empty means any attribute type.
+
+    **Format / type.** Reference to one [Attribute type](doc://Entity:BusinessAttributeType), through the relationship [Attribute type of the scope](doc://Reference:RuleScopeHasAttributeType); optional.
+description: Attribute type of the scope row; empty means any attribute type.
+documentation: |
+  **Definition.** Attribute type of the scope row; empty means any attribute type.
+
+  **Cardinality.** Each [Rule scope](doc://Entity:RuleScope) points to at most one [Attribute type](doc://Entity:BusinessAttributeType) (role *Attribute type*); a attribute type has any number of rule scopes.
+
+  **Integrity.** The reference is optional and checked before consolidation; deletion RESTRICT: a attribute type cannot be deleted while records point to it.

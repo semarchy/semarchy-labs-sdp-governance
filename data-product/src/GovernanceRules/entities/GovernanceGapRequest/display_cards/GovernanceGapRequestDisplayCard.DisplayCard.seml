@@ -1,0 +1,18 @@
+# GovernanceGapRequestDisplayCard: display card of the GovernanceRules data product.
+_package: GovernanceRules.entities.GovernanceGapRequest.display_cards
+_type: DisplayCard
+_name: GovernanceGapRequestDisplayCard
+entity: GovernanceRules.entities.GovernanceGapRequest.GovernanceGapRequest
+default: true
+primaryTextExpression: RequestingDataProduct
+secondaryTextExpression: Subject
+primaryImageValueInterpreter: LITERAL
+avatarImageSourceType: URL
+primaryImageAlign: MIDDLE_CENTER
+primaryImageMode: FIT
+primaryImageFallbackValueInterpreter: LITERAL
+primaryImageFallbackSourceType: URL
+avatarImageValueInterpreter: LITERAL
+primaryImageSourceType: URL
+avatarImageAlign: MIDDLE_CENTER
+avatarImageMode: FIT

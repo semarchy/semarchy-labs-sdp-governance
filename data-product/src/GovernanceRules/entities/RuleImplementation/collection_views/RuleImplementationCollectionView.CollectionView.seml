@@ -1,0 +1,109 @@
+# RuleImplementationCollectionView: collection view on RuleImplementation of the GovernanceRules accelerator.
+_package: GovernanceRules.entities.RuleImplementation.collection_views
+_type: CollectionView
+_name: RuleImplementationCollectionView
+description: 'Model objects that implement a rule: data product, object type, business name, technical name and definition.'
+entity: GovernanceRules.entities.RuleImplementation.RuleImplementation
+default: true
+displayCard: GovernanceRules.entities.RuleImplementation.display_cards.RuleImplementationDisplayCard
+gridAllowed: false
+gridColumns: 4
+gridTextPosition: BOTTOM
+gridTileHeight: '1:1'
+gridTileLines: 2
+listAllowed: true
+listItemLines: 2
+listShowDisplayCardAvatar: false
+listShowDivider: true
+tableAllowed: true
+tableDisplayCardColumnLabel: Implementation
+tableRowLines: 2
+tableShowDisplayCard: false
+tableColumns:
+  - _type: TextColumn
+    _name: DataProduct
+    value: DataProduct
+    useCustomLabel: false
+    dataType: STRING
+    columnAlign: LEFT
+    visibleByDefault: true
+  - _type: TextColumn
+    _name: Status
+    value: Status
+    useCustomLabel: false
+    dataType: STRING
+    columnAlign: LEFT
+    visibleByDefault: true
+  - _type: TextColumn
+    _name: BuildVersion
+    value: BuildVersion
+    useCustomLabel: false
+    dataType: STRING
+    columnAlign: LEFT
+    visibleByDefault: false
+  - _type: TextColumn
+    _name: ObjectType
+    value: ObjectType
+    useCustomLabel: false
+    dataType: STRING
+    columnAlign: LEFT
+    visibleByDefault: true
+  - _type: TextColumn
+    _name: ObjectLabel
+    value: ObjectLabel
+    useCustomLabel: false
+    dataType: STRING
+    columnAlign: LEFT
+    visibleByDefault: true
+  - _type: TextColumn
+    _name: ObjectName
+    value: ObjectName
+    useCustomLabel: false
+    dataType: STRING
+    columnAlign: LEFT
+    visibleByDefault: true
+  - _type: TextColumn
+    _name: Definition
+    value: Definition
+    useCustomLabel: false
+    dataType: STRING
+    columnAlign: LEFT
+    visibleByDefault: true
+  - _type: ReferenceColumn
+    _name: FDN_Rule
+    documentation: |
+      **Definition.** The governance rule implemented by the model object. Implementations belong to their rule and are deleted with it.
+
+      **Format / type.** Reference to one [Governance rule](doc://Entity:GovernanceRule), through the relationship [Rule of the implementation](doc://Reference:RuleImplementationHasRule); mandatory.
+    documentationInterpreter: LITERAL
+    value: FDN_Rule
+    useCustomLabel: true
+    label: Rule
+    dataType: STRING
+    columnAlign: LEFT
+    visibleByDefault: false
+    referencedEntity: GovernanceRules.entities.GovernanceRule.GovernanceRule
+    componentProperties:
+      hideIfReferenceToParent: '1'
+      hideIfReferenceToParentValueInterpreter: LITERAL
+  - _type: TextColumn
+    _name: SourceFile
+    value: SourceFile
+    useCustomLabel: false
+    dataType: STRING
+    columnAlign: LEFT
+    visibleByDefault: false
+  - _type: DateColumn
+    _name: ScannedOn
+    value: ScannedOn
+    useCustomLabel: false
+    dataType: DATE
+    columnAlign: LEFT
+    visibleByDefault: false
+  - _type: IdColumn
+    _name: ID
+    value: ID
+    useCustomLabel: false
+    dataType: LONG_INTEGER
+    columnAlign: RIGHT
+    visibleByDefault: false

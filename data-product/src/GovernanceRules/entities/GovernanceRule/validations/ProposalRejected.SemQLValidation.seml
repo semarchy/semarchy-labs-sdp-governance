@@ -1,0 +1,10 @@
+# ProposalRejected: validation of the GovernanceRules accelerator. Cancellation of a proposed rule (Rule review).
+_package: GovernanceRules.entities.GovernanceRule.validations
+_type: SemQLValidation
+_name: ProposalRejected
+entity: GovernanceRules.entities.GovernanceRule.GovernanceRule
+label: Proposal rejected
+description: "Cancel transition of a proposed rule only (Rule review, proposals from a data quality audit): the steward set the status to REJECTED, so the cancelled proposal (a duplicate, for example) is kept out of force and is not proposed again."
+condition: "LifecycleStatus = 'REJECTED'"
+validationScope: NONE
+validationLabel: "To cancel a proposed rule, set its status to Rejected in the form (say why in the comment: duplicate of DQ-nnn, out of scope...), then Cancel the request."
